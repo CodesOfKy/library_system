@@ -8,6 +8,27 @@
 <body class="library">
   <h1>Library Login</h1>
 
+  <div class="map-bar" style="max-width:1200px; width:calc(100% - 32px); margin:0 auto 20px;">
+    <button type="button" id="btnOpenMap"
+      style="padding:12px 22px; font-size:16px; font-weight:600; cursor:pointer; color:#fff; background:#4169e1; border:1.5px solid #4169e1; border-radius:8px; box-shadow:0 4px 12px rgba(31,58,147,.15);">
+      &#128506; View 3D Library Map
+    </button>
+  </div>
+
+  <!-- 3D library map: docked on the right half of the page (see the map folder) -->
+  <div id="mapPanel" style="display:none; position:fixed; top:0; right:0; width:50vw; height:100vh; z-index:5; flex-direction:column; background:#000; box-shadow:-6px 0 20px rgba(31,58,147,.3);">
+    <div class="map-top" style="display:flex; align-items:center; justify-content:space-between; height:46px; flex:none; box-sizing:border-box; padding:0 16px; color:#fff; background:#4169e1;">
+      <strong>3D Library Map</strong>
+      <span>
+        <button type="button" id="btnFullMap"
+          style="padding:6px 16px; font-size:14px; font-weight:600; cursor:pointer; color:#1f3a93; background:#fff; border:0; border-radius:6px; margin-right:8px;">Full screen</button>
+        <button type="button" id="btnCloseMap"
+          style="padding:6px 16px; font-size:14px; font-weight:600; cursor:pointer; color:#1f3a93; background:#fff; border:0; border-radius:6px;">Close</button>
+      </span>
+    </div>
+    <iframe id="mapFrame" title="3D Library Map" allow="fullscreen" style="flex:1; width:100%; border:0; background:#000;"></iframe>
+  </div>
+
   <div id="visitors">
     <h1>Number Of Visitors: <span id="count">0</span></h1>
     <p id="rangeLabel"></p>
@@ -188,6 +209,44 @@
         fillTable("logsOut", data.out.filter(r => sameDay(r.d, day)));
       } catch (e) {}
     }
+
+    // ---------- 3D library map ----------
+    const mapPanel = document.getElementById("mapPanel");
+    const mapFrame = document.getElementById("mapFrame");
+    const btnFullMap = document.getElementById("btnFullMap");
+    let mapFull = false;
+
+    // normal = library 50% on the left, map 50% on the right. full screen = library 25%, map 75%.
+    function setMapFull(full) {
+      mapFull = full;
+      mapPanel.style.width = full ? "75vw" : "50vw";
+      if (mapPanel.style.display === "flex") document.body.style.width = full ? "25vw" : "50vw";
+      btnFullMap.textContent = full ? "Exit full screen" : "Full screen";
+    }
+
+    function openMap() {
+      mapFrame.src = "map/index.html";     // load only when opened (the model is big)
+      mapPanel.style.display = "flex";
+      document.body.style.width = "50vw";  // library page shrinks to the left half
+      mapFrame.focus();                    // so the W A S D keys work right away
+    }
+
+    function closeMap() {
+      setMapFull(false);
+      mapPanel.style.display = "none";
+      document.body.style.width = "";      // library page back to full width
+      mapFrame.src = "about:blank";        // stops the map and frees memory
+    }
+
+    document.getElementById("btnOpenMap").addEventListener("click", openMap);
+    document.getElementById("btnCloseMap").addEventListener("click", closeMap);
+    btnFullMap.addEventListener("click", () => setMapFull(!mapFull));
+    mapFrame.addEventListener("load", () => mapFrame.focus());
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && mapPanel.style.display === "flex") {
+        if (mapFull) setMapFull(false); else closeMap();
+      }
+    });
 
     // ---------- Cancel login popup ----------
     let pendingUid = null;

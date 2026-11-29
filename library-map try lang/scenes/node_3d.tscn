@@ -279,7 +279,7 @@ shape = SubResource("BoxShape3D_yyghn")
 debug_color = Color(0, 0, 0, 1)
 
 [node name="philo_marker" type="Sprite3D" parent="Philosophy" unique_id=1270232232]
-transform = Transform3D(0.0013121477, -4.4218345e-05, 0.999949, 0.1299767, 0.0024819276, -0.010087582, -0.0020811365, 0.15498012, 0.00044684915, -3.795452, 1.1223063, 2.097698)
+transform = Transform3D(0.0013121477, -4.4218345e-05, 0.999949, 0.1299767, 0.0024819276, -0.010087582, -0.0020811365, 0.15498012, 0.00044684915, -3.7502215, 1.1223063, 2.097698)
 visible = false
 texture = ExtResource("4_oqwcg")
 
@@ -295,7 +295,7 @@ shape = SubResource("BoxShape3D_yyghn")
 debug_color = Color(0, 0, 0, 1)
 
 [node name="psych_marker" type="Sprite3D" parent="Psychology" unique_id=741886405]
-transform = Transform3D(0.0013121477, -4.4218345e-05, 0.999949, 0.1299767, 0.0024819276, -0.010087582, -0.0020811365, 0.15498012, 0.00044684915, -3.8037953, 0.29584712, 2.110931)
+transform = Transform3D(0.0013121477, -4.4218345e-05, 0.999949, 0.1299767, 0.0024819276, -0.010087582, -0.0020811365, 0.15498012, 0.00044684915, -3.7882848, 0.29584712, 2.110931)
 visible = false
 texture = ExtResource("4_oqwcg")
 
@@ -307,12 +307,12 @@ shape = SubResource("BoxShape3D_yyghn")
 debug_color = Color(0, 0, 0, 1)
 
 [node name="educ_marker" type="Sprite3D" parent="Education" unique_id=1414282035]
-transform = Transform3D(0.0015644844, -3.7086345e-05, 0.999949, 0.15497224, 0.0020816165, -0.010087586, -0.002481355, 0.12998332, 0.00044684915, -3.7966993, 0.9736018, 1.5321333)
+transform = Transform3D(0.0015644844, -3.7086345e-05, 0.999949, 0.15497224, 0.0020816165, -0.010087586, -0.002481355, 0.12998332, 0.00044684915, -3.766388, 0.9736018, 1.5321333)
 visible = false
 texture = ExtResource("4_oqwcg")
 
 [node name="sec1_highlight" type="Sprite3D" parent="." unique_id=2071603377]
-transform = Transform3D(-7.767408e-05, 0, 1.0999999, 0, 0.145, 0, -0.13499998, 0, -0.00063290005, -3.792504, 0.69505465, 0.9985381)
+transform = Transform3D(-7.767408e-05, 0, 1.0999999, 0, 0.145, 0, -0.13499998, 0, -0.00063290005, -3.7939713, 0.69505465, 0.9985381)
 visible = false
 texture = ExtResource("6_a6664")
 
@@ -324,7 +324,7 @@ shape = SubResource("BoxShape3D_yyghn")
 debug_color = Color(0, 0, 0, 1)
 
 [node name="sci_marker" type="Sprite3D" parent="Science" unique_id=450033770]
-transform = Transform3D(0.00053011655, 0.0005078986, 0.3399953, 0.12799707, 0.0008333351, -0.0014140225, -0.00068548584, 0.15599695, -0.0010994112, -3.8158984, 0.0975017, 1.5529311)
+transform = Transform3D(0.00053011655, 0.0005078986, 0.3399953, 0.12799707, 0.0008333351, -0.0014140225, -0.00068548584, 0.15599695, -0.0010994112, -3.751504, 0.0975017, 1.5529311)
 visible = false
 texture = ExtResource("4_oqwcg")
 
@@ -336,7 +336,7 @@ shape = SubResource("BoxShape3D_yyghn")
 debug_color = Color(0, 0, 0, 1)
 
 [node name="eng_marker" type="Sprite3D" parent="English" unique_id=1514928054]
-transform = Transform3D(0.00082002394, 0.0011102143, 0.3399953, 0.19799547, 0.001821585, -0.0014140225, -0.0010603608, 0.34099331, -0.0010994112, -3.8155353, 0.83085775, 0.7220914)
+transform = Transform3D(0.00082002394, 0.0011102143, 0.3399953, 0.19799547, 0.001821585, -0.0014140225, -0.0010603608, 0.34099331, -0.0010994112, -3.7601314, 0.83085775, 0.7220914)
 visible = false
 texture = ExtResource("4_oqwcg")
 
@@ -357,7 +357,7 @@ shape = SubResource("BoxShape3D_yyghn")
 debug_color = Color(0, 0, 0, 1)
 
 [node name="law_marker" type="Sprite3D" parent="Law" unique_id=301485090]
-transform = Transform3D(0.0011099316, 0.0005078986, 0.33999527, 0.2679939, 0.00083333516, -0.0014140223, -0.001435236, 0.15599693, -0.0010994109, -3.8190508, 0.6741454, -0.16359079)
+transform = Transform3D(0.0011099316, 0.0005078986, 0.33999527, 0.2679939, 0.00083333516, -0.0014140223, -0.001435236, 0.15599693, -0.0010994109, -3.7488875, 0.6741454, -0.16359079)
 visible = false
 texture = ExtResource("4_oqwcg")
 
@@ -410,7 +410,7 @@ visible = false
 curve = SubResource("Curve3D_10v3s")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Path_To_Section_1" unique_id=1772712335]
-transform = Transform3D(0.098286435, 0.028937066, 0.99473685, 0.0005287174, 0.9995753, -0.02913004, -0.99515796, 0.003389024, 0.09822938, -2.4047596, 0.07042139, -0.25990346)
+transform = Transform3D(0.098286435, 0.028937066, 0.9947368, 0.0005287174, 0.9995753, -0.029130038, -0.99515796, 0.003389024, 0.09822937, -2.4047596, 0.07042139, -0.25990346)
 progress = 2.4198084
 script = ExtResource("7_10v3s")
 
@@ -442,7 +442,7 @@ shape = SubResource("BoxShape3D_yyghn")
 debug_color = Color(0, 0, 0, 1)
 
 [node name="fil_marker" type="Sprite3D" parent="Filipino" unique_id=1220736136]
-transform = Transform3D(0.0015644844, -3.7086345e-05, 0.999949, 0.15497224, 0.0020816165, -0.010087586, -0.002481355, 0.12998332, 0.00044684915, -3.7966993, 0.7143123, -1.1784194)
+transform = Transform3D(0.0015644844, -3.7086345e-05, 0.999949, 0.15497224, 0.0020816165, -0.010087586, -0.002481355, 0.12998332, 0.00044684915, -3.7785752, 0.7143123, -1.1784194)
 visible = false
 texture = ExtResource("4_oqwcg")
 
@@ -454,7 +454,7 @@ shape = SubResource("BoxShape3D_yyghn")
 debug_color = Color(0, 0, 0, 1)
 
 [node name="genre_marker" type="Sprite3D" parent="Genre" unique_id=1422589869]
-transform = Transform3D(0.0015644844, -3.7086345e-05, 0.999949, 0.15497224, 0.0020816165, -0.010087586, -0.002481355, 0.12998332, 0.00044684915, -3.7966993, 0.7143123, -1.743458)
+transform = Transform3D(0.0015644844, -3.7086345e-05, 0.999949, 0.15497224, 0.0020816165, -0.010087586, -0.002481355, 0.12998332, 0.00044684915, -3.7748833, 0.7143123, -1.743458)
 visible = false
 texture = ExtResource("4_oqwcg")
 
@@ -466,13 +466,12 @@ shape = SubResource("BoxShape3D_yyghn")
 debug_color = Color(0, 0, 0, 1)
 
 [node name="math_marker" type="Sprite3D" parent="Math" unique_id=150815982]
-transform = Transform3D(0.00082002394, 0.0011102143, 0.3399953, 0.19799547, 0.001821585, -0.0014140225, -0.0010603608, 0.34099331, -0.0010994112, -3.8155353, 0.6622759, -2.6294835)
+transform = Transform3D(0.00082002394, 0.0011102143, 0.3399953, 0.19799547, 0.001821585, -0.0014140225, -0.0010603608, 0.34099331, -0.0010994112, -3.7437963, 0.6622759, -2.6294835)
 visible = false
 texture = ExtResource("4_oqwcg")
 
 [node name="eng_marker2" type="Sprite3D" parent="Math/math_marker" unique_id=1142904552]
 transform = Transform3D(0.6212122, 9.778887e-09, 9.822543e-11, -4.656613e-09, 0.48680377, -8.84335e-05, 3.428795e-10, 4.3302192e-05, 0.99999994, 2.4185681, -0.70681953, -0.014554977)
-visible = false
 texture = ExtResource("4_oqwcg")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Math" unique_id=541827978]
@@ -607,7 +606,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 0.83, -8.97)
 shape = SubResource("BoxShape3D_area11")
 debug_color = Color(0, 0, 0, 1)
 
-[node name="entrep_marker" type="Sprite3D" parent="Entrep2" unique_id=1122710673]
+[node name="entrep_marker2" type="Sprite3D" parent="Entrep2" unique_id=1122710673]
 transform = Transform3D(0.170854, 0, 0, 0, 0.364179, 0, 0, 0, 1, -2.1, 0.83, -8.94)
 visible = false
 texture = ExtResource("4_oqwcg")
@@ -700,9 +699,8 @@ transform = Transform3D(0, 0, -1, 0, 0.0537313, 0, 0.0837521, 0, 0, 1.23, 1.35, 
 visible = false
 texture = ExtResource("4_oqwcg")
 
-[node name="nstp_marker2" type="Sprite3D" parent="NSTP" unique_id=1519745620]
-transform = Transform3D(0, 0, -1, 0, 0.0537313, 0, 0.0268007, 0, 0, 1.23, 1.35, -5.08)
-visible = false
+[node name="nstp_marker2" type="Sprite3D" parent="NSTP/nstp_marker" unique_id=1519745620]
+transform = Transform3D(0.32000032, 0, 0, 0, 1, 0, 0, 0, 1, 9.671398, 0, 0)
 texture = ExtResource("4_oqwcg")
 
 [node name="PE" type="Area3D" parent="." unique_id=409674165]
@@ -745,12 +743,12 @@ transform = Transform3D(-0.009274274, 0, -0.999957, 0, 1, 0, 0.999957, 0, -0.009
 transform = Transform3D(-0.009274274, 0, -0.999957, 0, 1, 0, 0.999957, 0, -0.009274274, -0.22641468, 0.8924031, -2.7506034)
 
 [node name="sec3_highlight" type="Sprite3D" parent="." unique_id=795425564]
-transform = Transform3D(0, 0, 1, 0, 0.139815, 0, -0.118229, 0, 0, -3.79, 0.715, -1.945)
+transform = Transform3D(0, 0, 1, 0, 0.139815, 0, -0.118229, 0, 0, -3.8108513, 0.715, -1.945)
 visible = false
 texture = ExtResource("6_a6664")
 
 [node name="sec4_highlight" type="Sprite3D" parent="." unique_id=423946139]
-transform = Transform3D(0, 0, 1, 0, 0.137037, 0, -0.170313, 0, 0, -3.79, 0.7, -4.805)
+transform = Transform3D(0, 0, 1, 0, 0.137037, 0, -0.170313, 0, 0, -3.8028824, 0.7, -4.805)
 visible = false
 texture = ExtResource("6_a6664")
 
@@ -760,7 +758,7 @@ visible = false
 texture = ExtResource("6_a6664")
 
 [node name="sec5b_highlight" type="Sprite3D" parent="." unique_id=1497871144]
-transform = Transform3D(0, 0, 1, 0, 0.137037, 0, -0.111458, 0, 0, -3.79, 0.7, -7.61)
+transform = Transform3D(0, 0, 1, 0, 0.137037, 0, -0.111458, 0, 0, -3.7980335, 0.7, -7.61)
 visible = false
 texture = ExtResource("6_a6664")
 
@@ -775,7 +773,7 @@ visible = false
 curve = SubResource("Curve3D_sec2")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Path_To_Section_2" unique_id=1071477686]
-transform = Transform3D(0.27384123, 0.028815791, 0.961343, -2.7939675e-09, 0.99955094, -0.029961055, -0.96177477, 0.00820457, 0.2737183, 0, 0, 0)
+transform = Transform3D(0.2738412, 0.02881579, 0.96134293, -2.7939675e-09, 0.9995509, -0.029961053, -0.9617747, 0.008204569, 0.27371827, 0, 0, 0)
 script = ExtResource("7_10v3s")
 
 [node name="arrow" parent="Path_To_Section_2/PathFollow3D" unique_id=1959167398 instance=ExtResource("4_xvgsr")]
@@ -809,7 +807,7 @@ visible = false
 curve = SubResource("Curve3D_sec4")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Path_To_Section_4" unique_id=1070302523]
-transform = Transform3D(-0.029213365, 0.044952538, 0.9985533, 0, 0.9989869, -0.04497141, -0.9995649, -0.0013137867, -0.029183801, 0, 0, 0)
+transform = Transform3D(-0.029213363, 0.044952538, 0.9985532, 0, 0.9989869, -0.04497141, -0.9995648, -0.0013137867, -0.0291838, 0, 0, 0)
 script = ExtResource("7_10v3s")
 
 [node name="arrow" parent="Path_To_Section_4/PathFollow3D" unique_id=1190580830 instance=ExtResource("4_xvgsr")]

@@ -28,6 +28,9 @@ extends Node3D
 @onready var sprite_2d: Sprite2D = $default_camera/Sprite2D
 
 
+@onready var entrep_marker_2: Sprite3D = $Entrep2/entrep_marker2
+
+
 # SECTION 2
 @onready var mis_marker: Sprite3D = $Miscellaneous/mis_marker
 @onready var sec_2_highlight: Sprite3D = $sec2_highlight
@@ -74,6 +77,7 @@ extends Node3D
 
 @onready var line_edit: LineEdit = $default_camera/LineEdit
 
+var isClicked = false
 var currently_clicked := ""
 var camera_tween: Tween
 var current_cam: Camera3D
@@ -230,6 +234,7 @@ var art_books := [
 func _ready():
 	current_cam = default_camera
 	default_camera.make_current()
+	check_markers()
 
 
 func _process(delta):
@@ -250,6 +255,10 @@ func _process(delta):
 	# key 4 = back to overview
 	if Input.is_action_just_pressed("4"):
 		animate_camera(default_camera)
+		hide_all_markers()
+		isClicked = false
+		currently_clicked = ""
+		clicked_section = 0
 		sec_1_highlight.visible = false
 		sec_2_highlight.visible = false
 		hide_extra_highlights()
@@ -273,106 +282,213 @@ func hide_extra_highlights():
 	sec_6_highlight.visible = false
 
 
+func hide_all_markers():
+	for m in [philo_marker, psych_marker, educ_marker, sci_marker, eng_marker, law_marker,
+			mis_marker, mis2_marker, fil_marker, genre_marker, math_marker, lit_marker,
+			hum_marker, research_marker, econ_marker, acc_marker, mgt_marker, entrep_marker,
+			mint_marker, comp_marker, elec_marker, entrep2_marker, entrep_marker_2, comp2_marker, comp2_marker_b,
+			comp3_marker, shs2_marker, shs_marker, econ2_marker, nstp_marker, nstp_marker_b,
+			pe_marker, art_marker]:
+		if m != null:
+			m.visible = false
+
+
+# Any node whose path is wrong gets a harmless dummy so the game doesn't crash.
+# The Output panel prints which ones are wrong (fix their @onready path, then delete this).
+func check_markers():
+	var markers := ["philo_marker", "psych_marker", "educ_marker", "sci_marker", "eng_marker", "law_marker",
+			"mis_marker", "mis2_marker", "fil_marker", "genre_marker", "math_marker", "lit_marker",
+			"hum_marker", "research_marker", "econ_marker", "acc_marker", "mgt_marker", "entrep_marker",
+			"mint_marker", "comp_marker", "elec_marker", "entrep2_marker", "entrep_marker_2",
+			"comp2_marker", "comp2_marker_b", "comp3_marker", "shs2_marker", "shs_marker",
+			"econ2_marker", "nstp_marker", "nstp_marker_b", "pe_marker", "art_marker",
+			"sec_1_highlight", "sec_2_highlight", "sec_3_highlight", "sec_4_highlight",
+			"sec_5_highlight", "sec_5b_highlight", "sec_6_highlight"]
+	for key in markers:
+		if get(key) == null:
+			print("MISSING NODE: ", key)
+			set(key, Sprite3D.new())
+
+	var paths := ["path_to_section_1", "path_to_section_2", "path_to_section_3",
+			"path_to_section_4", "path_to_section_5", "path_to_section_6"]
+	for key in paths:
+		if get(key) == null:
+			print("MISSING NODE: ", key)
+			set(key, Path3D.new())
+
+
 func show_genre():
+	hide_all_markers()
 	if currently_clicked == "PHILOSOPHY":
 		genre.text = "PHILOSOPHY"
 		label.text = "\n \n".join(philosophy_books)
+		philo_marker.visible = true
+		isClicked = true
+		
 
 	if currently_clicked == "PSYCHOLOGY":
 		genre.text = "PSYCHOLOGY"
 		label.text = "\n \n".join(psychology_books)
+		psych_marker.visible = true
+		isClicked = true
 
 	if currently_clicked == "EDUCATION":
 		genre.text = "EDUCATION"
 		label.text = "\n \n".join(education_books)
+		educ_marker.visible = true
+		isClicked = true
+		
+		
 
 	if currently_clicked == "SCIENCE":
 		genre.text = "SCIENCE"
 		label.text = "\n \n".join(science_books)
+		sci_marker.visible = true
+		isClicked = true
+		
 
 	if currently_clicked == "ENGLISH":
 		genre.text = "ENGLISH"
 		label.text = "\n \n".join(english_books)
+		eng_marker.visible = true
+		isClicked = true
 
 	if currently_clicked == "LAW":
 		genre.text = "LAW"
 		label.text = "\n \n".join(law_books)
+		law_marker.visible = true
+		isClicked = true
+		
 
 	if currently_clicked == "MISC":
 		genre.text = "MISC"
 		label.text = "\n \n".join(misc_books)
+		mis_marker.visible = true
+		isClicked = true
 
 	if currently_clicked == "MISC2":
 		genre.text = "MISC"
 		label.text = "\n \n".join(misc_books)
+		mis2_marker.visible = true
+		isClicked = true
 
 	if currently_clicked == "FILIPINO":
 		genre.text = "FILIPINO"
 		label.text = "\n \n".join(filipino_books)
+		fil_marker.visible = true
+		isClicked = true
 
 	if currently_clicked == "GENRE":
 		genre.text = "GENRE"
 		label.text = "\n \n".join(genre_books)
+		genre_marker.visible = true
+		isClicked = true
+		
 
 	if currently_clicked == "MATH":
 		genre.text = "MATH"
 		label.text = "\n \n".join(math_books)
+		math_marker.visible = true
+		isClicked = true
+		
 
 	if currently_clicked == "LITERATURE":
 		genre.text = "LITERATURE"
 		label.text = "\n \n".join(literature_books)
+		lit_marker.visible = true
+		isClicked = true
 
 	if currently_clicked == "HUMANITIES":
 		genre.text = "HUMANITIES"
 		label.text = "\n \n".join(humanities_books)
+		hum_marker.visible = true
+		isClicked = true
+		
 
 	if currently_clicked == "RESEARCH":
 		genre.text = "RESEARCH"
 		label.text = "\n \n".join(research_books)
+		research_marker.visible = true
+		isClicked = true
+		
 
 	if currently_clicked == "ECONOMICS":
 		genre.text = "ECONOMICS"
 		label.text = "\n \n".join(economics_books)
+		econ_marker.visible = true
+		econ2_marker.visible = true
+		isClicked = true
 
 	if currently_clicked == "ACCOUNTING":
 		genre.text = "ACCOUNTING"
 		label.text = "\n \n".join(accounting_books)
-
+		acc_marker.visible = true
+		isClicked = true
+		
 	if currently_clicked == "MANAGEMENT":
 		genre.text = "MANAGEMENT"
 		label.text = "\n \n".join(management_books)
+		mgt_marker.visible = true
+		isClicked = true
 
 	if currently_clicked == "ENTREP":
 		genre.text = "ENTREP"
 		label.text = "\n \n".join(entrep_books)
+		entrep_marker.visible = true
+		entrep2_marker.visible = true
+		entrep_marker_2.visible = true
+		isClicked = true
 
 	if currently_clicked == "MINTGREEN":
 		genre.text = "MINTGREEN"
 		label.text = "\n \n".join(mintgreen_books)
+		mint_marker.visible = true
+		isClicked = true
 
 	if currently_clicked == "COMPUTER":
 		genre.text = "COMPUTER"
 		label.text = "\n \n".join(computer_books)
+		comp_marker.visible = true
+		comp2_marker.visible = true
+		comp2_marker_b.visible = true
+		comp3_marker.visible = true
+		isClicked = true
+		
 
 	if currently_clicked == "ELECTRONICS":
 		genre.text = "ELECTRONICS"
 		label.text = "\n \n".join(electronics_books)
+		elec_marker.visible = true
+		isClicked = true
+		
 
 	if currently_clicked == "SHS":
 		genre.text = "SHS"
 		label.text = "\n \n".join(shs_books)
+		shs_marker.visible = true
+		shs2_marker.visible = true
+		isClicked = true
 
 	if currently_clicked == "NSTP":
 		genre.text = "NSTP"
 		label.text = "\n \n".join(nstp_books)
+		nstp_marker.visible = true
+		nstp_marker_b.visible = true
+		isClicked = true
+		
+		
 
 	if currently_clicked == "PE":
 		genre.text = "PE"
 		label.text = "\n \n".join(pe_books)
+		pe_marker.visible = true
+		isClicked = true
 
 	if currently_clicked == "ART APPRECIATION":
 		genre.text = "ART APPRECIATION"
 		label.text = "\n \n".join(art_books)
+		art_marker.visible = true
+		isClicked = true
 
 	genre_selected.visible = true
 	genre_bg.visible = false
@@ -613,158 +729,192 @@ func _on_art_appreciation_input_event(camera: Node, event: InputEvent, event_pos
 
 # HOVER MARKERS
 func _on_philosophy_mouse_entered() -> void:
-	philo_marker.visible = true
+	if isClicked == false:
+		philo_marker.visible = true
 func _on_philosophy_mouse_exited() -> void:
-	philo_marker.visible = false
+	if currently_clicked != "PHILOSOPHY":
+		philo_marker.visible = false
 
 func _on_psychology_mouse_entered() -> void:
-	psych_marker.visible = true
+	if isClicked == false:
+		psych_marker.visible = true
 func _on_psychology_mouse_exited() -> void:
-	psych_marker.visible = false
+	if currently_clicked != "PSYCHOLOGY":
+		psych_marker.visible = false
 
 func _on_education_mouse_entered() -> void:
 	educ_marker.visible = true
 func _on_education_mouse_exited() -> void:
-	educ_marker.visible = false
+	if currently_clicked != "EDUCATION":
+		educ_marker.visible = false
 
 func _on_science_mouse_entered() -> void:
 	sci_marker.visible = true
 func _on_science_mouse_exited() -> void:
-	sci_marker.visible = false
+	if currently_clicked != "SCIENCE":
+		sci_marker.visible = false
 
 func _on_english_mouse_entered() -> void:
 	eng_marker.visible = true
 func _on_english_mouse_exited() -> void:
-	eng_marker.visible = false
+	if currently_clicked != "ENGLISH":
+		eng_marker.visible = false
 
 func _on_law_mouse_entered() -> void:
 	law_marker.visible = true
 func _on_law_mouse_exited() -> void:
-	law_marker.visible = false
+	if currently_clicked != "LAW":
+		law_marker.visible = false
 
 func _on_miscellaneous_mouse_entered() -> void:
 	mis_marker.visible = true
 func _on_miscellaneous_mouse_exited() -> void:
-	mis_marker.visible = false
+	if currently_clicked != "MISC":
+		mis_marker.visible = false
 
 func _on_miscellaneous2_mouse_entered() -> void:
 	mis2_marker.visible = true
 func _on_miscellaneous2_mouse_exited() -> void:
-	mis2_marker.visible = false
+	if currently_clicked != "MISC2":
+		mis2_marker.visible = false
 
 func _on_filipino_mouse_entered() -> void:
 	fil_marker.visible = true
 func _on_filipino_mouse_exited() -> void:
-	fil_marker.visible = false
+	if currently_clicked != "FILIPINO":
+		fil_marker.visible = false
 
 func _on_genre_mouse_entered() -> void:
 	genre_marker.visible = true
 func _on_genre_mouse_exited() -> void:
-	genre_marker.visible = false
+	if currently_clicked != "GENRE":
+		genre_marker.visible = false
 
 func _on_math_mouse_entered() -> void:
 	math_marker.visible = true
 func _on_math_mouse_exited() -> void:
-	math_marker.visible = false
+	if currently_clicked != "MATH":
+		math_marker.visible = false
 
 func _on_literature_mouse_entered() -> void:
 	lit_marker.visible = true
 func _on_literature_mouse_exited() -> void:
-	lit_marker.visible = false
+	if currently_clicked != "LITERATURE":
+		lit_marker.visible = false
 
 func _on_humanities_mouse_entered() -> void:
 	hum_marker.visible = true
 func _on_humanities_mouse_exited() -> void:
-	hum_marker.visible = false
+	if currently_clicked != "HUMANITIES":
+		hum_marker.visible = false
 
 func _on_research_mouse_entered() -> void:
 	research_marker.visible = true
 func _on_research_mouse_exited() -> void:
-	research_marker.visible = false
+	if currently_clicked != "RESEARCH":
+		research_marker.visible = false
 
 func _on_economics_mouse_entered() -> void:
 	econ_marker.visible = true
 func _on_economics_mouse_exited() -> void:
-	econ_marker.visible = false
+	if currently_clicked != "ECONOMICS":
+		econ_marker.visible = false
 
 func _on_accounting_mouse_entered() -> void:
 	acc_marker.visible = true
 func _on_accounting_mouse_exited() -> void:
-	acc_marker.visible = false
+	if currently_clicked != "ACCOUNTING":
+		acc_marker.visible = false
 
 func _on_management_mouse_entered() -> void:
 	mgt_marker.visible = true
 func _on_management_mouse_exited() -> void:
-	mgt_marker.visible = false
+	if currently_clicked != "MANAGEMENT":
+		mgt_marker.visible = false
 
 func _on_entrep_mouse_entered() -> void:
 	entrep_marker.visible = true
 func _on_entrep_mouse_exited() -> void:
-	entrep_marker.visible = false
+	if currently_clicked != "ENTREP":
+		entrep_marker.visible = false
 
 func _on_mintgreen_mouse_entered() -> void:
 	mint_marker.visible = true
 func _on_mintgreen_mouse_exited() -> void:
-	mint_marker.visible = false
+	if currently_clicked != "MINTGREEN":
+		mint_marker.visible = false
 
 func _on_computer_mouse_entered() -> void:
 	comp_marker.visible = true
 func _on_computer_mouse_exited() -> void:
-	comp_marker.visible = false
+	if currently_clicked != "COMPUTER":
+		comp_marker.visible = false
 
 func _on_electronics_mouse_entered() -> void:
 	elec_marker.visible = true
 func _on_electronics_mouse_exited() -> void:
-	elec_marker.visible = false
+	if currently_clicked != "ELECTRONICS":
+		elec_marker.visible = false
 
 func _on_entrep2_mouse_entered() -> void:
 	entrep2_marker.visible = true
+	entrep_marker_2.visible = true
 func _on_entrep2_mouse_exited() -> void:
-	entrep2_marker.visible = false
+	if currently_clicked != "ENTREP":
+		entrep2_marker.visible = false
+		entrep_marker_2.visible = false
 
 func _on_computer2_mouse_entered() -> void:
 	comp2_marker.visible = true
 	comp2_marker_b.visible = true
 func _on_computer2_mouse_exited() -> void:
-	comp2_marker.visible = false
-	comp2_marker_b.visible = false
+	if currently_clicked != "COMPUTER":
+		comp2_marker.visible = false
+		comp2_marker_b.visible = false
 
 func _on_computer3_mouse_entered() -> void:
 	comp3_marker.visible = true
 func _on_computer3_mouse_exited() -> void:
-	comp3_marker.visible = false
+	if currently_clicked != "COMPUTER":
+		comp3_marker.visible = false
 
 func _on_shs2_mouse_entered() -> void:
 	shs2_marker.visible = true
 func _on_shs2_mouse_exited() -> void:
-	shs2_marker.visible = false
+	if currently_clicked != "SHS":
+		shs2_marker.visible = false
 
 func _on_shs_mouse_entered() -> void:
 	shs_marker.visible = true
 func _on_shs_mouse_exited() -> void:
-	shs_marker.visible = false
+	if currently_clicked != "SHS":
+		shs_marker.visible = false
 
 func _on_economics2_mouse_entered() -> void:
 	econ2_marker.visible = true
 func _on_economics2_mouse_exited() -> void:
-	econ2_marker.visible = false
+	if currently_clicked != "ECONOMICS":
+		econ2_marker.visible = false
 
 func _on_nstp_mouse_entered() -> void:
 	nstp_marker.visible = true
 	nstp_marker_b.visible = true
 func _on_nstp_mouse_exited() -> void:
-	nstp_marker.visible = false
-	nstp_marker_b.visible = false
+	if currently_clicked != "NSTP":
+		nstp_marker.visible = false
+		nstp_marker_b.visible = false
 
 func _on_pe_mouse_entered() -> void:
 	pe_marker.visible = true
 func _on_pe_mouse_exited() -> void:
-	pe_marker.visible = false
+	if currently_clicked != "PE":
+		pe_marker.visible = false
 
 func _on_art_appreciation_mouse_entered() -> void:
 	art_marker.visible = true
 func _on_art_appreciation_mouse_exited() -> void:
-	art_marker.visible = false
+	if currently_clicked != "ART APPRECIATION":
+		art_marker.visible = false
 
 
 # TRACKING BUTTON
