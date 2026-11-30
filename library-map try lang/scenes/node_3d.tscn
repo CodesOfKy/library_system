@@ -410,7 +410,7 @@ visible = false
 curve = SubResource("Curve3D_10v3s")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Path_To_Section_1" unique_id=1772712335]
-transform = Transform3D(0.098286435, 0.028937066, 0.9947368, 0.0005287174, 0.9995753, -0.029130038, -0.99515796, 0.003389024, 0.09822937, -2.4047596, 0.07042139, -0.25990346)
+transform = Transform3D(0.098286435, 0.028937066, 0.99473673, 0.0005287174, 0.9995753, -0.029130036, -0.99515796, 0.003389024, 0.09822936, -2.4047596, 0.07042139, -0.25990346)
 progress = 2.4198084
 script = ExtResource("7_10v3s")
 
@@ -773,7 +773,7 @@ visible = false
 curve = SubResource("Curve3D_sec2")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Path_To_Section_2" unique_id=1071477686]
-transform = Transform3D(0.2738412, 0.02881579, 0.96134293, -2.7939675e-09, 0.9995509, -0.029961053, -0.9617747, 0.008204569, 0.27371827, 0, 0, 0)
+transform = Transform3D(0.2738412, 0.028815787, 0.9613429, -2.7939673e-09, 0.9995508, -0.029961051, -0.96177465, 0.008204569, 0.27371827, 0, 0, 0)
 script = ExtResource("7_10v3s")
 
 [node name="arrow" parent="Path_To_Section_2/PathFollow3D" unique_id=1959167398 instance=ExtResource("4_xvgsr")]
@@ -807,7 +807,7 @@ visible = false
 curve = SubResource("Curve3D_sec4")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Path_To_Section_4" unique_id=1070302523]
-transform = Transform3D(-0.029213363, 0.044952538, 0.9985532, 0, 0.9989869, -0.04497141, -0.9995648, -0.0013137867, -0.0291838, 0, 0, 0)
+transform = Transform3D(-0.029213361, 0.044952538, 0.99855316, 0, 0.9989869, -0.044971406, -0.99956477, -0.0013137867, -0.029183798, 0, 0, 0)
 script = ExtResource("7_10v3s")
 
 [node name="arrow" parent="Path_To_Section_4/PathFollow3D" unique_id=1190580830 instance=ExtResource("4_xvgsr")]

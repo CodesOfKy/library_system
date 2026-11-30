@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 27, 2026 at 09:25 AM
+-- Generation Time: Nov 30, 2026 at 11:20 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.0.30
 
@@ -38,7 +38,8 @@ CREATE TABLE `admins` (
 --
 
 INSERT INTO `admins` (`id`, `email`, `password`) VALUES
-(1, 'admin@gmail.com', '$2y$10$Xb/IcQHmPC1u8/FWMBxcj.nCtOHjL1665OdmvbvbH52GA.QtlODtG');
+(1, 'admin@gmail.com', '$2y$10$Xb/IcQHmPC1u8/FWMBxcj.nCtOHjL1665OdmvbvbH52GA.QtlODtG'),
+(6, 'aicslibrarystaff@gmail.com', '$2y$10$REO8WW2ZZirbOGRlXm4/V.ZdAsZnJIWDBlFQOJz6aOjRr/FfX.aem');
 
 -- --------------------------------------------------------
 
@@ -63,7 +64,69 @@ INSERT INTO `audit_log` (`id`, `admin_email`, `action`, `details`, `created_at`)
 (2, 'admin@gmail.com', 'Re-validation', '123456 requested: Change of grade / year level', '2026-11-27 16:15:28'),
 (3, 'admin@gmail.com', 'Re-validation', '123456 confirmed, card scanned; grade: (blank) to Grade 11; course: (blank) to GAS; section: (blank) to A', '2026-11-27 16:15:50'),
 (4, 'admin@gmail.com', 'Re-validation', '202410139 requested: Change of name', '2026-11-27 16:17:42'),
-(5, 'admin@gmail.com', 'Re-validation', '202410139 confirmed, card scanned; name: NICOLE KYLIE A. FRANCISCO to NICOLE KYLIE ALVAREZ FRANCISCO; grade: (blank) to Grade 11; course: (blank) to GAS; section: (blank) to A', '2026-11-27 16:18:12');
+(5, 'admin@gmail.com', 'Re-validation', '202410139 confirmed, card scanned; name: NICOLE KYLIE A. FRANCISCO to NICOLE KYLIE ALVAREZ FRANCISCO; grade: (blank) to Grade 11; course: (blank) to GAS; section: (blank) to A', '2026-11-27 16:18:12'),
+(6, 'admin@gmail.com', 'Admin login', 'Logged in from IP 127.0.0.1', '2026-11-27 17:29:08'),
+(7, 'admin@gmail.com', 'Admin logout', 'Logged out', '2026-11-27 17:29:27'),
+(8, 'admin@gmail.com', 'Admin login', 'Logged in from IP ::1', '2026-11-27 17:53:34'),
+(9, 'admin@gmail.com', 'Admin logout', 'Logged out', '2026-11-27 17:54:15'),
+(10, 'admin@gmail.com', 'Admin login', 'Logged in from IP ::1', '2026-11-29 16:02:57'),
+(11, 'admin@gmail.com', 'Admin logout', 'Logged out', '2026-11-29 16:03:47'),
+(12, 'admin@gmail.com', 'Admin login', 'Logged in from IP ::1', '2026-11-30 12:24:18'),
+(13, 'admin@gmail.com', 'Admin logout', 'Logged out', '2026-11-30 12:25:05'),
+(14, 'admin@gmail.com', 'Admin login', 'Logged in from IP ::1', '2026-11-30 17:52:12'),
+(15, 'admin@gmail.com', 'Re-validation', '123465 requested: Change of grade / year level', '2026-11-30 17:52:31'),
+(16, 'admin@gmail.com', 'Re-validation', '123465 confirmed, card scanned; grade: (blank) to Grade 11; course: (blank) to GAS; section: (blank) to A', '2026-11-30 17:52:52'),
+(17, 'admin@gmail.com', 'Delete student', '123465: Nebula Sirius Cosmic', '2026-11-30 17:53:02'),
+(18, 'admin@gmail.com', 'Delete student', '202410139: NICOLE KYLIE ALVAREZ FRANCISCO', '2026-11-30 17:53:04'),
+(19, 'admin@gmail.com', 'Delete student', '020103: Skadi Skadidi Skadoosh', '2026-11-30 17:53:06'),
+(20, 'admin@gmail.com', 'Delete student', '123456: SPONGEBOB SQUAREPANTS', '2026-11-30 17:53:08'),
+(21, 'admin@gmail.com', 'Admin logout', 'Logged out', '2026-11-30 17:59:33'),
+(22, 'aics-bacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 17:59:47'),
+(23, 'aics-bacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 17:59:48'),
+(24, 'aics-bacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 17:59:57'),
+(25, 'aics-bacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 18:00:09'),
+(26, 'aics-bacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 18:00:09'),
+(27, 'aics-bacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 18:00:10'),
+(28, 'aics-bacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 18:00:42'),
+(29, 'aics-bacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 18:00:43'),
+(30, 'aics-bacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 18:00:43'),
+(31, 'aics-bacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 18:00:43'),
+(32, 'aics-bacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 18:00:43'),
+(33, 'aics-bacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 18:00:43'),
+(34, 'aics-bacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 18:00:43'),
+(35, 'aics-bacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 18:00:44'),
+(36, 'aics-bacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 18:00:44'),
+(37, 'aics-bacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 18:00:44'),
+(38, 'aics-bacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 18:00:44'),
+(39, 'aics-bacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 18:00:45'),
+(40, 'aics-bacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 18:00:45'),
+(41, 'aics-bacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 18:00:50'),
+(42, 'aics-bacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 18:00:50'),
+(43, 'aics-bacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 18:00:50'),
+(44, 'aics-bacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 18:00:51'),
+(45, 'aicsbacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 18:03:21'),
+(46, 'aicsbacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 18:03:22'),
+(47, 'aicsbacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 18:03:22'),
+(48, 'aicsbacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 18:03:22'),
+(49, 'aicsbacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 18:03:22'),
+(50, 'aicsbacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 18:03:22'),
+(51, 'aicsbacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 18:03:29'),
+(52, 'aicsbacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 18:03:30'),
+(53, 'aicsbacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 18:03:30'),
+(54, 'aicsbacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 18:03:30'),
+(55, 'aicsbacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 18:03:31'),
+(56, 'aicsbacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 18:03:31'),
+(57, 'aicsbacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 18:03:31'),
+(58, 'aicsbacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 18:03:31'),
+(59, 'aicsbacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 18:03:31'),
+(60, 'aicsbacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 18:03:31'),
+(61, 'aicsbacoor2026@gmail.com', 'Failed login', 'Wrong password | IP ::1', '2026-11-30 18:03:31'),
+(62, 'aicsbacoor2026@gmail.com', 'Admin login', 'Logged in from IP ::1', '2026-11-30 18:10:22'),
+(63, 'aicsbacoor2026@gmail.com', 'Admin logout', 'Logged out', '2026-11-30 18:12:35'),
+(64, 'aicslibrarystaff@gmail.com', 'Admin login', 'Logged in from IP ::1', '2026-11-30 18:12:46'),
+(65, 'aicslibrarystaff@gmail.com', 'Admin logout', 'Logged out', '2026-11-30 18:13:24'),
+(66, 'aicslibrarystaff@gmail.com', 'Admin login', 'Logged in from IP ::1', '2026-11-30 18:19:22'),
+(67, 'aicslibrarystaff@gmail.com', 'Admin logout', 'Logged out', '2026-11-30 18:19:29');
 
 -- --------------------------------------------------------
 
@@ -82,18 +145,9 @@ CREATE TABLE `library_in` (
 --
 
 INSERT INTO `library_in` (`id`, `student_id`, `login_time`) VALUES
-(109, '123456', '2026-10-25 09:04:28'),
-(110, '123456', '2026-10-25 09:04:36'),
-(111, '123456', '2026-10-25 09:05:34'),
-(112, '123456', '2026-10-25 09:05:37'),
-(113, '123456', '2026-10-25 09:05:44'),
-(114, '123456', '2026-10-25 09:05:57'),
-(116, '123456', '2026-10-25 09:06:26'),
-(123, '202410139', '2026-11-03 02:14:33'),
-(126, '123456', '2026-11-03 02:14:54'),
-(127, '123465', '2026-11-07 08:17:51'),
-(130, '123456', '2026-11-27 08:14:17'),
-(131, '020103', '2026-11-27 08:15:05');
+(136, '2024102645', '2026-11-30 10:17:02'),
+(137, '202410564', '2026-11-30 10:19:05'),
+(138, '201356544', '2026-11-30 10:19:08');
 
 -- --------------------------------------------------------
 
@@ -106,19 +160,6 @@ CREATE TABLE `library_out` (
   `student_id` varchar(20) NOT NULL,
   `logout_time` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `library_out`
---
-
-INSERT INTO `library_out` (`id`, `student_id`, `logout_time`) VALUES
-(38, '123456', '2026-10-25 09:04:32'),
-(39, '123456', '2026-10-25 09:04:43'),
-(40, '123456', '2026-10-25 09:05:36'),
-(41, '123456', '2026-10-25 09:05:39'),
-(42, '123456', '2026-10-25 09:05:45'),
-(43, '123456', '2026-10-25 09:05:58'),
-(51, '202410139', '2026-11-03 02:14:37');
 
 -- --------------------------------------------------------
 
@@ -165,14 +206,6 @@ CREATE TABLE `revalidations` (
   `confirmed_at` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data for table `revalidations`
---
-
-INSERT INTO `revalidations` (`id`, `student_id`, `reason`, `status`, `docs_checked`, `requested_at`, `confirmed_at`) VALUES
-(1, '123456', 'Change of grade / year level', 'confirmed', 'student_id,reg_form', '2026-11-27 16:15:28', '2026-11-27 16:15:50'),
-(2, '202410139', 'Change of name', 'confirmed', 'student_id,reg_form', '2026-11-27 16:17:42', '2026-11-27 16:18:12');
-
 -- --------------------------------------------------------
 
 --
@@ -190,11 +223,8 @@ CREATE TABLE `rfid_logs` (
 --
 
 INSERT INTO `rfid_logs` (`id`, `uid`, `scanned_at`) VALUES
-(282, 'CDB52F8E', '2026-11-27 08:15:56'),
-(283, '79CCD106', '2026-11-27 08:18:00'),
-(284, '1572D406', '2026-11-27 08:18:02'),
-(285, 'CDB52F8E', '2026-11-27 08:18:03'),
-(286, 'B4321106', '2026-11-27 08:18:10');
+(322, '1572D406', '2026-11-30 10:19:07'),
+(323, '1572D406', '2026-11-30 10:19:40');
 
 -- --------------------------------------------------------
 
@@ -222,10 +252,8 @@ CREATE TABLE `students` (
 --
 
 INSERT INTO `students` (`id`, `student_id`, `first_name`, `middle_name`, `last_name`, `name`, `rfid_uid`, `registered_at`, `level`, `grade`, `course`, `section`) VALUES
-(23, '123456', 'SPONGEBOB', '', 'SQUAREPANTS', 'SPONGEBOB SQUAREPANTS', 'CDB52F8E', '2026-10-25 09:04:24', 'SHS', 'Grade 11', 'GAS', 'A'),
-(26, '202410139', 'NICOLE KYLIE', 'ALVAREZ', 'FRANCISCO', 'NICOLE KYLIE ALVAREZ FRANCISCO', 'B4321106', '2026-11-03 02:14:26', 'SHS', 'Grade 11', 'GAS', 'A'),
-(27, '123465', 'Nebula', 'Sirius', 'Cosmic', 'Nebula Sirius Cosmic', '79CCD106', '2026-11-07 08:17:46', 'SHS', NULL, NULL, NULL),
-(28, '020103', 'Skadi', 'Skadidi', 'Skadoosh', 'Skadi Skadidi Skadoosh', '25351106', '2026-11-27 08:15:02', 'College', '1st Year', 'Entrep', 'as');
+(30, '202410564', 'Nicolas Giovani', 'Alvarez', 'Francisco', 'Nicolas Giovani Alvarez Francisco', '79CCD106', '2026-11-30 10:17:58', 'College', '3rd Year', 'Entrep', 'A'),
+(31, '201356544', 'John', 'Harris', 'Doe', 'John Harris Doe', '1572D406', '2026-11-30 10:19:01', 'SHS', 'Grade 12', 'ICT', 'B');
 
 -- --------------------------------------------------------
 
@@ -244,8 +272,9 @@ CREATE TABLE `student_status` (
 --
 
 INSERT INTO `student_status` (`student_id`, `status`, `updated_at`) VALUES
-('020103', 'in', '2026-11-27 08:15:05'),
-('123456', 'in', '2026-11-27 08:14:17');
+('201356544', 'in', '2026-11-30 10:19:08'),
+('2024102645', 'in', '2026-11-30 10:17:02'),
+('202410564', 'in', '2026-11-30 10:19:05');
 
 -- --------------------------------------------------------
 
@@ -345,19 +374,19 @@ ALTER TABLE `teachers`
 -- AUTO_INCREMENT for table `admins`
 --
 ALTER TABLE `admins`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `audit_log`
 --
 ALTER TABLE `audit_log`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=68;
 
 --
 -- AUTO_INCREMENT for table `library_in`
 --
 ALTER TABLE `library_in`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=132;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=139;
 
 --
 -- AUTO_INCREMENT for table `library_out`
@@ -375,19 +404,19 @@ ALTER TABLE `options`
 -- AUTO_INCREMENT for table `revalidations`
 --
 ALTER TABLE `revalidations`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `rfid_logs`
 --
 ALTER TABLE `rfid_logs`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=287;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=324;
 
 --
 -- AUTO_INCREMENT for table `students`
 --
 ALTER TABLE `students`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=29;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=32;
 
 --
 -- AUTO_INCREMENT for table `teachers`

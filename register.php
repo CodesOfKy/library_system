@@ -51,10 +51,10 @@ if ($conn->connect_error) {
         }
     }
 
-    if ($student_id !== '' && !preg_match('/^[A-Za-z0-9-]{1,20}$/', $student_id)) {
-        $errors[] = "Student number can only have letters, numbers and dashes (20 characters max).";
-    }
 
+    if ($student_id !== '' && !preg_match('/^[0-9]{9}$/', $student_id)) {
+    $errors[] = "Student number must be exactly 9 digits (numbers only).";
+}
     if ($section !== '' && !preg_match('/^[A-Za-z0-9 -]{1,10}$/', $section)) {
         $errors[] = "Section can only have letters, numbers, spaces and dashes (10 characters max).";
     }
