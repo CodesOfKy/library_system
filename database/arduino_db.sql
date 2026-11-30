@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 30, 2026 at 11:20 AM
+-- Generation Time: Nov 30, 2026 at 02:35 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.0.30
 
@@ -126,7 +126,27 @@ INSERT INTO `audit_log` (`id`, `admin_email`, `action`, `details`, `created_at`)
 (64, 'aicslibrarystaff@gmail.com', 'Admin login', 'Logged in from IP ::1', '2026-11-30 18:12:46'),
 (65, 'aicslibrarystaff@gmail.com', 'Admin logout', 'Logged out', '2026-11-30 18:13:24'),
 (66, 'aicslibrarystaff@gmail.com', 'Admin login', 'Logged in from IP ::1', '2026-11-30 18:19:22'),
-(67, 'aicslibrarystaff@gmail.com', 'Admin logout', 'Logged out', '2026-11-30 18:19:29');
+(67, 'aicslibrarystaff@gmail.com', 'Admin logout', 'Logged out', '2026-11-30 18:19:29'),
+(68, 'aicslibrarystaff@gmail.com', 'Admin login', 'Logged in from IP ::1', '2026-11-30 21:05:29'),
+(69, 'aicslibrarystaff@gmail.com', 'Delete student', '201356544: John Harris Doe', '2026-11-30 21:05:35'),
+(70, 'aicslibrarystaff@gmail.com', 'Delete student', '202410564: Nicolas Giovani Alvarez Francisco', '2026-11-30 21:05:37'),
+(71, 'aicslibrarystaff@gmail.com', 'Admin logout', 'Logged out', '2026-11-30 21:05:40'),
+(72, 'aicslibrarystaff@gmail.com', 'Admin login', 'Logged in from IP ::1', '2026-11-30 21:09:02'),
+(73, 'aicslibrarystaff@gmail.com', 'Delete student', '202410264: Nicolas Giovani Alvarez Francisco', '2026-11-30 21:09:12'),
+(74, 'aicslibrarystaff@gmail.com', 'Re-validation', '201356588 requested: Lost / broken NFC sticker', '2026-11-30 21:13:11'),
+(75, 'aicslibrarystaff@gmail.com', 'Re-validation', '201356588 confirmed, new card registered (old card no longer works); no changes', '2026-11-30 21:13:18'),
+(76, 'aicslibrarystaff@gmail.com', 'Delete student', '123456789: John Harris Doe', '2026-11-30 21:15:01'),
+(77, 'aicslibrarystaff@gmail.com', 'Re-validation', '201356588 requested: Lost / broken NFC sticker', '2026-11-30 21:15:04'),
+(78, 'aicslibrarystaff@gmail.com', 'Re-validation', '201356588 confirmed, new card registered (old card no longer works); no changes', '2026-11-30 21:15:10'),
+(79, 'aicslibrarystaff@gmail.com', 'Admin logout', 'Logged out', '2026-11-30 21:25:16'),
+(80, 'aicslibrarystaff@gmail.com', 'Admin login', 'Logged in from IP ::1', '2026-11-30 21:26:31'),
+(81, 'aicslibrarystaff@gmail.com', 'Delete student', '123456789: FRANCISCO NICOLAS GIOVANI A', '2026-11-30 21:26:35'),
+(82, 'aicslibrarystaff@gmail.com', 'Delete student', '147258369: Hatdog NICOLAS GIOVANI A', '2026-11-30 21:26:37'),
+(83, 'aicslibrarystaff@gmail.com', 'Delete student', '202412345: Michael Olive Terrance', '2026-11-30 21:26:39'),
+(84, 'aicslibrarystaff@gmail.com', 'Delete student', '201356588: Nicolas Giovani Alvarez Francisco', '2026-11-30 21:26:40'),
+(85, 'aicslibrarystaff@gmail.com', 'Re-validation', '202645878 requested: Change of grade / year level', '2026-11-30 21:35:13'),
+(86, 'aicslibrarystaff@gmail.com', 'Re-validation', '202645878 confirmed, card scanned; grade: Grade 11 to Grade 12', '2026-11-30 21:35:25'),
+(87, 'aicslibrarystaff@gmail.com', 'Admin logout', 'Logged out', '2026-11-30 21:35:31');
 
 -- --------------------------------------------------------
 
@@ -146,8 +166,8 @@ CREATE TABLE `library_in` (
 
 INSERT INTO `library_in` (`id`, `student_id`, `login_time`) VALUES
 (136, '2024102645', '2026-11-30 10:17:02'),
-(137, '202410564', '2026-11-30 10:19:05'),
-(138, '201356544', '2026-11-30 10:19:08');
+(147, '202112569', '2026-11-30 13:30:35'),
+(148, '202645878', '2026-11-30 13:31:19');
 
 -- --------------------------------------------------------
 
@@ -160,6 +180,14 @@ CREATE TABLE `library_out` (
   `student_id` varchar(20) NOT NULL,
   `logout_time` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `library_out`
+--
+
+INSERT INTO `library_out` (`id`, `student_id`, `logout_time`) VALUES
+(55, '202112569', '2026-11-30 13:33:36'),
+(56, '202645878', '2026-11-30 13:34:54');
 
 -- --------------------------------------------------------
 
@@ -206,6 +234,13 @@ CREATE TABLE `revalidations` (
   `confirmed_at` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `revalidations`
+--
+
+INSERT INTO `revalidations` (`id`, `student_id`, `reason`, `status`, `docs_checked`, `requested_at`, `confirmed_at`) VALUES
+(6, '202645878', 'Change of grade / year level', 'confirmed', 'student_id,reg_form', '2026-11-30 21:35:13', '2026-11-30 21:35:25');
+
 -- --------------------------------------------------------
 
 --
@@ -219,8 +254,17 @@ CREATE TABLE `rfid_logs` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `rfid_logs` (none: this table holds raw UIDs of recent scans and wipes itself)
+-- Dumping data for table `rfid_logs`
 --
+
+INSERT INTO `rfid_logs` (`id`, `uid`, `scanned_at`) VALUES
+(398, '1572D406', '2026-11-30 13:32:08'),
+(399, '1572D406', '2026-11-30 13:33:36'),
+(400, '79CCD106', '2026-11-30 13:33:40'),
+(401, '1572D406', '2026-11-30 13:34:32'),
+(402, '1572D406', '2026-11-30 13:34:50'),
+(403, '79CCD106', '2026-11-30 13:34:53'),
+(404, '79CCD106', '2026-11-30 13:35:23');
 
 -- --------------------------------------------------------
 
@@ -248,8 +292,8 @@ CREATE TABLE `students` (
 --
 
 INSERT INTO `students` (`id`, `student_id`, `first_name`, `middle_name`, `last_name`, `name`, `rfid_uid`, `registered_at`, `level`, `grade`, `course`, `section`) VALUES
-(30, '202410564', 'Nicolas Giovani', 'Alvarez', 'Francisco', 'Nicolas Giovani Alvarez Francisco', 'fc1aa9ad1e19e1653c67105af47caa8ad867fc50790dfae08df5b108d78e681b', '2026-11-30 10:17:58', 'College', '3rd Year', 'Entrep', 'A'),
-(31, '201356544', 'John', 'Harris', 'Doe', 'John Harris Doe', '93277d18b19acbf7653876240a60aac3f8d74ca9cc678e9d70c7ad744873f4fa', '2026-11-30 10:19:01', 'SHS', 'Grade 12', 'ICT', 'B');
+(38, '202112569', 'Robert', 'Cuevas', 'Tagle', 'Robert Cuevas Tagle', '93277d18b19acbf7653876240a60aac3f8d74ca9cc678e9d70c7ad744873f4fa', '2026-11-30 13:30:33', 'College', '4th Year', 'Entrep', 'C'),
+(39, '202645878', 'Oliver', 'Benitez', 'Oakley', 'Oliver Benitez Oakley', 'fc1aa9ad1e19e1653c67105af47caa8ad867fc50790dfae08df5b108d78e681b', '2026-11-30 13:31:16', 'SHS', 'Grade 12', 'ICT', 'C');
 
 -- --------------------------------------------------------
 
@@ -268,9 +312,8 @@ CREATE TABLE `student_status` (
 --
 
 INSERT INTO `student_status` (`student_id`, `status`, `updated_at`) VALUES
-('201356544', 'in', '2026-11-30 10:19:08'),
 ('2024102645', 'in', '2026-11-30 10:17:02'),
-('202410564', 'in', '2026-11-30 10:19:05');
+('202645878', 'out', '2026-11-30 13:34:54');
 
 -- --------------------------------------------------------
 
@@ -376,19 +419,19 @@ ALTER TABLE `admins`
 -- AUTO_INCREMENT for table `audit_log`
 --
 ALTER TABLE `audit_log`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=68;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=88;
 
 --
 -- AUTO_INCREMENT for table `library_in`
 --
 ALTER TABLE `library_in`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=139;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=150;
 
 --
 -- AUTO_INCREMENT for table `library_out`
 --
 ALTER TABLE `library_out`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=52;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=57;
 
 --
 -- AUTO_INCREMENT for table `options`
@@ -400,19 +443,19 @@ ALTER TABLE `options`
 -- AUTO_INCREMENT for table `revalidations`
 --
 ALTER TABLE `revalidations`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `rfid_logs`
 --
 ALTER TABLE `rfid_logs`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=324;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=405;
 
 --
 -- AUTO_INCREMENT for table `students`
 --
 ALTER TABLE `students`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=32;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=40;
 
 --
 -- AUTO_INCREMENT for table `teachers`
