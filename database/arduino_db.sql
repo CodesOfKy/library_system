@@ -214,17 +214,13 @@ CREATE TABLE `revalidations` (
 
 CREATE TABLE `rfid_logs` (
   `id` int(11) NOT NULL,
-  `uid` varchar(20) NOT NULL,
+  `uid` varchar(64) NOT NULL,
   `scanned_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `rfid_logs`
+-- Dumping data for table `rfid_logs` (none: this table holds raw UIDs of recent scans and wipes itself)
 --
-
-INSERT INTO `rfid_logs` (`id`, `uid`, `scanned_at`) VALUES
-(322, '1572D406', '2026-11-30 10:19:07'),
-(323, '1572D406', '2026-11-30 10:19:40');
 
 -- --------------------------------------------------------
 
@@ -239,7 +235,7 @@ CREATE TABLE `students` (
   `middle_name` varchar(50) NOT NULL DEFAULT '',
   `last_name` varchar(50) NOT NULL DEFAULT '',
   `name` varchar(100) NOT NULL,
-  `rfid_uid` varchar(20) NOT NULL,
+  `rfid_uid` varchar(64) NOT NULL,
   `registered_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `level` varchar(10) NOT NULL DEFAULT 'SHS',
   `grade` varchar(20) DEFAULT NULL,
@@ -252,8 +248,8 @@ CREATE TABLE `students` (
 --
 
 INSERT INTO `students` (`id`, `student_id`, `first_name`, `middle_name`, `last_name`, `name`, `rfid_uid`, `registered_at`, `level`, `grade`, `course`, `section`) VALUES
-(30, '202410564', 'Nicolas Giovani', 'Alvarez', 'Francisco', 'Nicolas Giovani Alvarez Francisco', '79CCD106', '2026-11-30 10:17:58', 'College', '3rd Year', 'Entrep', 'A'),
-(31, '201356544', 'John', 'Harris', 'Doe', 'John Harris Doe', '1572D406', '2026-11-30 10:19:01', 'SHS', 'Grade 12', 'ICT', 'B');
+(30, '202410564', 'Nicolas Giovani', 'Alvarez', 'Francisco', 'Nicolas Giovani Alvarez Francisco', 'fc1aa9ad1e19e1653c67105af47caa8ad867fc50790dfae08df5b108d78e681b', '2026-11-30 10:17:58', 'College', '3rd Year', 'Entrep', 'A'),
+(31, '201356544', 'John', 'Harris', 'Doe', 'John Harris Doe', '93277d18b19acbf7653876240a60aac3f8d74ca9cc678e9d70c7ad744873f4fa', '2026-11-30 10:19:01', 'SHS', 'Grade 12', 'ICT', 'B');
 
 -- --------------------------------------------------------
 
@@ -285,7 +281,7 @@ INSERT INTO `student_status` (`student_id`, `status`, `updated_at`) VALUES
 CREATE TABLE `teachers` (
   `id` int(11) NOT NULL,
   `name` varchar(100) NOT NULL,
-  `rfid_uid` varchar(50) NOT NULL,
+  `rfid_uid` varchar(64) NOT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -294,7 +290,7 @@ CREATE TABLE `teachers` (
 --
 
 INSERT INTO `teachers` (`id`, `name`, `rfid_uid`, `created_at`) VALUES
-(1, 'Chuhay Quilao', '25351106', '2026-11-07 07:34:58');
+(1, 'Chuhay Quilao', 'ca5478b3810e06b82e81337c645d43a690d8d97b4ab057b504b27b72db68be6f', '2026-11-07 07:34:58');
 
 --
 -- Indexes for dumped tables

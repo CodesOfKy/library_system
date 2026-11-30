@@ -5,6 +5,7 @@ require_once 'require_admin.php';
 header("Content-Type: application/json");
 mysqli_report(MYSQLI_REPORT_OFF);
 require 'audit.php';
+require_once __DIR__ . '/rfid_hash.php';
 
 // Admin only
 if (!isset($_SESSION['admin_id'])) {
@@ -204,23 +205,25 @@ if ($action === 'confirm_revalidation') {
         $stmt = $conn->prepare("SELECT uid FROM rfid_logs WHERE id = ? AND scanned_at >= (NOW() - INTERVAL 5 MINUTE)");
         $stmt->bind_param("i", $scanId);
         $stmt->execute();
-        $newUid = $stmt->get_result()->fetch_assoc()['uid'] ?? null;
-        if ($newUid === null || $newUid === '' || strlen($newUid) > 20) {
+        $rawUid = $stmt->get_result()->fetch_assoc()['uid'] ?? null;
+        if ($rawUid === null || $rawUid === '' || strlen($rawUid) > 64) {
             fail("Please scan the new card again. The scan is missing or too old.");
         }
+        $newUid = rfid_hash($rawUid);   // rfid_logs is raw; students store the hash
         if (exists($conn, "SELECT id FROM students WHERE rfid_uid = ?", "s", $newUid)
             || exists($conn, "SELECT id FROM teachers WHERE rfid_uid = ?", "s", $newUid)) {
             fail("That card is already registered. Use a new, unregistered card.");
         }
     } else {
         // Same card: the student's own card must have been scanned
-        $stmt = $conn->prepare("SELECT l.uid FROM rfid_logs l
-                                JOIN students s ON s.rfid_uid = l.uid
-                                WHERE l.id = ? AND s.student_id = ?
-                                  AND l.scanned_at >= (NOW() - INTERVAL 5 MINUTE)");
-        $stmt->bind_param("is", $scanId, $sid);
+        // rfid_logs is raw, students.rfid_uid is hashed, so hash the scan before comparing
+        $stmt = $conn->prepare("SELECT uid FROM rfid_logs
+                                WHERE id = ? AND scanned_at >= (NOW() - INTERVAL 5 MINUTE)");
+        $stmt->bind_param("i", $scanId);
         $stmt->execute();
-        if ($stmt->get_result()->num_rows === 0) {
+        $rawUid = $stmt->get_result()->fetch_assoc()['uid'] ?? null;
+        if ($rawUid === null || $rawUid === ''
+            || !exists($conn, "SELECT id FROM students WHERE student_id = ? AND rfid_uid = ?", "ss", $sid, rfid_hash($rawUid))) {
             fail("Please scan this student's ID card again. The scan is missing, too old, or from another card.");
         }
     }

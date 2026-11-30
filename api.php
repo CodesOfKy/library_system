@@ -1,6 +1,7 @@
 <?php
 header("Content-Type: application/json");
 mysqli_report(MYSQLI_REPORT_OFF);
+require_once __DIR__ . '/rfid_hash.php';
 
 // How long a student's in/out status lasts before it is cleared.
 // Change this one line if you want a different time (e.g. "8 HOUR" or "1 MINUTE" for testing).
@@ -48,8 +49,12 @@ if ($action === 'latest') {
         echo json_encode(["id" => 0, "uid" => "", "registered" => false, "name" => ""]);
         exit;
     }
+    // rfid_logs holds the raw UID and the pages get the raw UID.
+    // Students store the hash, so hash it only to look the student up.
+    $hash = rfid_hash($row['uid']);
+
     $stmt = $conn->prepare("SELECT name, student_id FROM students WHERE rfid_uid = ?");
-    $stmt->bind_param("s", $row['uid']);
+    $stmt->bind_param("s", $hash);
     $stmt->execute();
     $s = $stmt->get_result()->fetch_assoc();
 
@@ -65,7 +70,7 @@ if ($action === 'latest') {
 
 // Scan = toggle the student IN or OUT of the library
 if ($action === 'login') {
-    $uid = $_POST['uid'] ?? '';
+    $uid = rfid_hash($_POST['uid'] ?? '');   // page sends the raw UID; students store the hash
 
     $stmt = $conn->prepare("SELECT student_id, name FROM students WHERE rfid_uid = ?");
     $stmt->bind_param("s", $uid);
@@ -149,7 +154,7 @@ if ($action === 'login') {
 
 // Cancel a login (only allowed within CANCEL_LOGIN_WITHIN seconds after logging in)
 if ($action === 'cancel_login') {
-    $uid = $_POST['uid'] ?? '';
+    $uid = rfid_hash($_POST['uid'] ?? '');   // page sends the raw UID; students store the hash
 
     $stmt = $conn->prepare("SELECT student_id, name FROM students WHERE rfid_uid = ?");
     $stmt->bind_param("s", $uid);

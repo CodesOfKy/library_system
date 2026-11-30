@@ -7,9 +7,9 @@ if ($conn->connect_error) {
     die("Database connection failed");
 }
 require 'audit.php';
+require_once 'rfid_hash.php';   // HASH_KEY + rfid_hash()
 
 // ---- Settings ----
-const HASH_KEY = 'change-this-secret';                                       // secret used to hash RFID UIDs for display
 $docs = ['student_id' => 'Student ID', 'reg_form' => 'Registration Form'];    // papers needed to confirm a re-validation
 
 // Reasons shown in the Re-validate drop-down (order = order on screen).
@@ -28,7 +28,7 @@ $reasons = [
 ];
 
 function hide_uid($uid) {
-    return substr(hash_hmac('sha256', $uid, HASH_KEY), 0, 12);
+    return substr($uid, 0, 12);   // rfid_uid is already stored hashed; show the first 12 characters
 }
 
 // First value of a query, or '?' when there is no row

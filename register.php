@@ -4,8 +4,12 @@
 mysqli_report(MYSQLI_REPORT_OFF);
 $conn = new mysqli("localhost", "root", "", "arduino_db");
 
+require_once __DIR__ . '/name_match.php';
+
 $errors = [];
 $success = "";
+$needConfirm = false;   // true = similar name found, student must tick the box to continue
+$rawUid = "";           // raw card UID, kept in the form only when the student must confirm
 
 // Values kept in the form after an error
 $first = $middle = $last = $student_id = $level = $grade = $course = $section = "";
@@ -66,8 +70,14 @@ if ($conn->connect_error) {
         }
     }
 
-    if (strlen($uid) > 20) {
+    if ($uid !== '' && (strlen($uid) > 64 || !ctype_xdigit($uid))) {
         $errors[] = "Invalid card. Please tap your card again.";
+    }
+    // The page sends the raw UID; only the hash is saved and compared
+    $rawUid = $uid;
+    if ($uid !== '') {
+        require_once __DIR__ . '/rfid_hash.php';
+        $uid = rfid_hash($uid);
     }
 
     // 2. Check for duplicates (only if the form is fine so far)
@@ -75,11 +85,20 @@ if ($conn->connect_error) {
         if (exists($conn, "SELECT id FROM students WHERE student_id = ?", "s", $student_id)) {
             $errors[] = "This student number is already registered.";
         }
-        if (exists($conn, "SELECT id FROM students WHERE first_name = ? AND last_name = ?", "ss", $first, $last)) {
-            $errors[] = "A student named $first $last is already registered.";
-        }
         if (exists($conn, "SELECT id FROM students WHERE rfid_uid = ?", "s", $uid)) {
             $errors[] = "This RFID card is already registered.";
+        }
+
+        // Same / similar name (ignores capitals, accents, periods, dashes, extra spaces,
+        // swapped first and last name, a middle initial, a name written in the wrong boxes)
+        $saved = $conn->query("SELECT first_name, middle_name, last_name FROM students")->fetch_all(MYSQLI_ASSOC);
+        $match = name_check($saved, $first, $middle, $last);
+
+        if ($match['level'] === 'block') {
+            $errors[] = "A student with this name is already registered ({$match['reason']}). If this is you, you do not need to register again.";
+        } elseif ($match['level'] === 'warn' && empty($_POST['confirm_name'])) {
+            $needConfirm = true;
+            $errors[] = "A student with a similar name is already registered ({$match['reason']}). If you are a different person, tick the box below and press Submit again.";
         }
     }
 
@@ -158,9 +177,14 @@ $opts = $conn->connect_error ? [] : $conn->query("SELECT kind, level, name FROM 
     <input type="text" name="section" maxlength="10" value="<?= htmlspecialchars($section) ?>" required>
 
     <label>RFID Card</label>
-    <input type="hidden" name="rfid_uid" id="uid_real">
-    <input type="text" id="uid" placeholder="Tap your card on the reader..." readonly required>
-    <p id="status">Waiting for card...</p>
+    <?php $keepUid = $needConfirm ? $rawUid : ''; ?>
+    <input type="hidden" name="rfid_uid" id="uid_real" value="<?= htmlspecialchars($keepUid) ?>">
+    <input type="text" id="uid" placeholder="Tap your card on the reader..." value="<?= htmlspecialchars($keepUid) ?>" readonly required>
+    <p id="status"><?= $keepUid !== '' ? 'Card kept. No need to tap again.' : 'Waiting for card...' ?></p>
+
+    <?php if ($needConfirm): ?>
+      <label><input type="checkbox" name="confirm_name" value="1" required> I am a different person with a similar name</label>
+    <?php endif; ?>
 
     <button type="submit">Submit</button>
   </form>
